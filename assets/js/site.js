@@ -23,6 +23,11 @@
         toggle.focus();
       }
     });
+    // Unfolding a foldable (or widening the window) shows the full nav: reset the menu
+    var wide = window.matchMedia("(min-width: 600px)");
+    var onWide = function (e) { if (e.matches) setOpen(false); };
+    if (wide.addEventListener) wide.addEventListener("change", onWide);
+    else if (wide.addListener) wide.addListener(onWide);
   }
 
   // ---- Copy buttons on code blocks ----

@@ -109,8 +109,9 @@ button { font: inherit; }
 
 .menu-toggle { display: none; }
 
-/* Compact menu on small screens (only when JS can open it) */
-@media (max-width: 760px) {
+/* Compact menu on phones (only when JS can open it). Foldables and tablets
+   (600px+) keep the full nav; see the "Foldables & small tablets" block. */
+@media (max-width: 599px) {
   .js .menu-toggle {
     display: inline-flex; align-items: center; justify-content: center; gap: 8px;
     min-height: 44px; padding: 0 14px;
@@ -193,10 +194,10 @@ button { font: inherit; }
 /* ---------- Home: hero ---------- */
 .hero {
   position: relative;
-  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 64px;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: clamp(32px, 5vw, 64px);
   padding-top: clamp(56px, 8vw, 112px); padding-bottom: clamp(72px, 9vw, 128px);
 }
-.hero__text { flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+.hero__text { flex: 1 1 440px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
 .hero__titles { display: flex; flex-direction: column; gap: 22px; }
 .hero__hi { margin-bottom: -6px; font-family: var(--font-mono); font-size: clamp(16px, 1.6vw, 20px); color: var(--accent); }
 .display {
@@ -213,8 +214,8 @@ button { font: inherit; }
 .btn-row { display: flex; flex-wrap: wrap; gap: 12px; }
 .social { display: flex; gap: 10px; }
 
-.hero__art { flex: 0 1 460px; min-width: 0; display: flex; justify-content: center; padding: 24px 0; }
-.avatar-stage { position: relative; width: min(400px, 74vw); aspect-ratio: 1 / 1; }
+.hero__art { flex: 1 1 340px; min-width: 0; display: flex; justify-content: center; padding: 24px 0; }
+.avatar-stage { position: relative; width: min(400px, 74vw, 84%); aspect-ratio: 1 / 1; }
 .avatar-stage__glow {
   position: absolute; inset: -18%; border-radius: 50%;
   background: radial-gradient(circle, rgba(182, 156, 255, .3) 0%, transparent 62%);
@@ -313,7 +314,7 @@ main:focus { outline: none; }
 .link-arrow:hover { color: #cdbcff; }
 
 /* Projects */
-.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px; }
+.projects { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(290px, 100%), 1fr)); gap: 24px; }
 .card {
   display: flex; flex-direction: column;
   border: 1px solid var(--border); border-radius: 16px; background: var(--surface); overflow: hidden;
@@ -506,7 +507,7 @@ main:focus { outline: none; }
 
 /* Previous / next */
 .post-nav {
-  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(300px, 100%), 1fr)); gap: 16px;
+  display: grid; grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr)); gap: 16px;
   margin-top: 24px; padding-top: 40px; border-top: 1px solid var(--border-subtle);
 }
 .post-nav__card {
@@ -518,7 +519,32 @@ main:focus { outline: none; }
 .post-nav__card--next { align-items: flex-end; text-align: right; grid-column: 2; }
 .post-nav__label { font-family: var(--font-mono); font-size: 12px; color: var(--dim); }
 .post-nav__title { font-family: var(--font-display); font-size: 18px; font-weight: 600; color: var(--heading); }
-@media (max-width: 680px) { .post-nav__card--next { grid-column: auto; } }
+@media (max-width: 599px) { .post-nav__card--next { grid-column: auto; } }
+
+/* ---------- Foldables & small tablets (e.g. iPhone Duo inner screen, ~669px portrait) ---------- */
+@media (min-width: 600px) and (max-width: 899px) {
+  /* Full nav, slightly condensed so it fits on one line */
+  .site-nav { font-size: 14px; }
+  .navlink { padding: 10px 9px; }
+  .btn-resume { margin-left: 6px; padding: 8px 12px; font-size: 13px; }
+
+  /* Keep the hero side by side so it fits on one screen */
+  .hero { flex-wrap: nowrap; gap: 28px; }
+  .hero__text { flex: 1 1 0; }
+  .hero__art { flex: 0 0 40%; padding: 0; }
+  .avatar-stage { width: 88%; }
+  .float-chip--code { left: -10%; font-size: 13px; }
+  .float-chip--cli { right: -8%; font-size: 12px; }
+
+  /* "At a glance" card spans the width under About: use two columns */
+  .glance { display: grid; grid-template-columns: 1fr 1fr; }
+  .glance__title { grid-column: 1 / -1; }
+  .glance__now { border-bottom: 0; border-right: 1px solid var(--border-subtle); }
+}
+/* Narrowest foldable widths: drop the name next to the avatar so the nav fits */
+@media (min-width: 600px) and (max-width: 719px) {
+  .brand span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+}
 
 /* ---------- 404 ---------- */
 .not-found { max-width: 760px; margin: 0 auto; padding: clamp(72px, 12vw, 160px) var(--pad-x); display: flex; flex-direction: column; gap: 24px; align-items: flex-start; }
