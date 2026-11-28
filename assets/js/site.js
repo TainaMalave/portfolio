@@ -30,6 +30,15 @@
     else if (wide.addListener) wide.addListener(onWide);
   }
 
+  // ---- 404: show the address the visitor actually tried ----
+  var missing = document.querySelectorAll("[data-missing-path]");
+  if (missing.length && location.pathname && location.pathname !== "/404.html") {
+    var tried = location.pathname;
+    try { tried = decodeURIComponent(tried); } catch (e) { /* keep it encoded */ }
+    if (tried.length > 60) tried = tried.slice(0, 57) + "...";
+    missing.forEach(function (el) { el.textContent = tried; });
+  }
+
   // ---- Copy buttons on code blocks ----
   document.querySelectorAll(".codeblock").forEach(function (block) {
     var btn = block.querySelector(".copy-btn");
