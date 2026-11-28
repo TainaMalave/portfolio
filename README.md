@@ -1,6 +1,6 @@
 # tainamalave.dev
 
-My personal portfolio and blog. It's built with [Hugo](https://gohugo.io) and deployed to GitHub Pages by GitHub Actions. The original design handoff is in [`site-design/`](site-design/).
+My personal portfolio and blog. It's built with [Hugo](https://gohugo.io) and deployed to GitHub Pages by GitHub Actions.
 
 ## Run it locally
 

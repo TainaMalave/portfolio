@@ -10,3 +10,8 @@ Thumbs.db
 
 # Original résumé (the site serves static/resume/Malave_Taina_Resume.pdf)
 /Malave_Taina_Resume.pdf
+
+# Local image files (not part of the site)
+/portfolio-hero.png
+/Cosmic T Orbit Logo.png
+/site-design/
