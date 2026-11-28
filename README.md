@@ -21,70 +21,124 @@ My little corner of the internet.<br>
 
 </div>
 
-## Run it locally
+## 🚀 Installation & Setup
+
+### 1. Install the requirements
+
+- **[Hugo](https://gohugo.io/installation/) v0.158.0 or newer** (the standard edition is enough; tested with v0.170.1)
+- **[Git](https://git-scm.com/downloads)**
 
 ```sh
-winget install Hugo.Hugo.Extended   # one time
-hugo server -D                      # http://localhost:1313, -D also shows drafts
+# Windows
+winget install Hugo.Hugo.Extended
+
+# macOS
+brew install hugo
+
+# Linux: see https://gohugo.io/installation/linux/
 ```
 
-## Write a blog post
+Check that it worked:
 
 ```sh
-hugo new content blog/my-post-slug/index.md
+hugo version
 ```
 
-This creates `content/blog/my-post-slug/index.md` from [`archetypes/blog.md`](archetypes/blog.md). Fill in the front matter:
+### 2. Get the code
 
-```yaml
----
-title: My post title
-date: 2026-12-01
-draft: true              # set to false (or delete the line) to publish
-category: Homelab        # becomes a filter button on /blog/
-tags: [Linux, Debian]    # extra labels shown on the post
-description: One sentence for search results and link previews.
-cover: cover.png         # optional, a 16:9 image saved in the same folder
-coverAlt: What the cover image shows
-coverCaption: Optional caption
----
+```sh
+git clone https://github.com/TainaMalave/portfolio.git my-site
+cd my-site
 ```
 
-Then write in Markdown. A few things are styled specially:
+To start your own history and push to your own repository:
 
-- `## Headings` get the purple `#` prefix.
-- Fenced code blocks get a filename bar and a Copy button. Add the filename like this: ```` ```js {filename="bot.js"} ````
-- Images go in the post's folder and are linked relatively: `![alt text](screenshot.png)`.
+```sh
+rm -rf .git
+git init
+```
 
-Read time is calculated automatically. Posts are grouped by year on `/blog/`, and the RSS feed is at `/blog/index.xml`.
+### 3. Start the development server
 
-Filter buttons are ordered by `params.blog.categories` in [`hugo.toml`](hugo.toml). A new category appears automatically as soon as a published post uses it.
+```sh
+hugo server -D
+```
 
-## Edit the homepage
+Open **http://localhost:1313**. The page reloads every time you save a file. `-D` also shows draft posts.
+
+### 4. Make it yours
+
+The site ships with my content. Replace it with yours:
 
 | What | Where |
 |---|---|
-| About me paragraphs | [`content/_index.md`](content/_index.md) |
-| Experience | [`data/experience.yaml`](data/experience.yaml) |
-| Projects | [`data/projects.yaml`](data/projects.yaml) (images go in `assets/images/`) |
-| At a glance card | [`data/glance.yaml`](data/glance.yaml) |
-| Email, GitHub, LinkedIn, résumé path | `[params]` in [`hugo.toml`](hugo.toml) |
-| Résumé PDF | [`static/resume/`](static/resume/) |
-| Hero text, section layout | [`layouts/home.html`](layouts/home.html) |
-| Colors, fonts, spacing | [`assets/css/main.css`](assets/css/main.css) |
+| Site URL, title, your name, email, GitHub, LinkedIn, résumé path | `hugo.toml` (`baseURL`, `title` and `[params]`) |
+| Hero name, tagline and intro line | `layouts/home.html` |
+| "About me" text | `content/_index.md` |
+| Experience | `data/experience.yaml` |
+| Projects | `data/projects.yaml` (images go in `assets/images/`) |
+| "At a glance" card | `data/glance.yaml` |
+| Avatar | `assets/images/avatar.webp` (circle, transparent background) and `assets/images/avatar-original.png` (square, used for social previews and icons) |
+| Résumé PDF | `static/resume/` |
+| Custom domain | `static/CNAME` (put your domain in it, or delete it if you don't use one) |
+| 404 page wording | `layouts/404.html` |
+| Sample blog posts | `content/blog/` (delete the sample folders) |
 
-## Deploy
+### 5. Write a blog post
 
-Every push to `main` runs [`.github/workflows/hugo.yml`](.github/workflows/hugo.yml), which builds the site and publishes it to GitHub Pages.
+```sh
+hugo new content blog/my-first-post/index.md
+```
 
-One-time setup:
+Fill in the front matter (`title`, `date`, `category`, `tags`, `description`), write in Markdown below it, and set `draft: false` when it's ready to publish. Each post's `category` becomes a filter button on the blog page.
 
-1. In the repo, go to **Settings → Pages → Build and deployment** and set **Source** to **GitHub Actions**.
-2. Still under **Settings → Pages**, set **Custom domain** to `tainamalave.dev`, and turn on **Enforce HTTPS** once the certificate is ready.
-3. At your domain registrar, add these DNS records for `tainamalave.dev`:
-   - `A` records for `@` pointing to `185.199.108.153`, `185.199.109.153`, `185.199.110.153` and `185.199.111.153`
-   - `AAAA` records for `@` pointing to `2606:50c0:8000::153`, `2606:50c0:8001::153`, `2606:50c0:8002::153` and `2606:50c0:8003::153`
-   - A `CNAME` record for `www` pointing to `tainamalave.github.io`
-4. Optional but recommended: verify the domain under **GitHub → Settings → Pages → Verified domains**.
+## 🏗️ Building and Running for Production
 
-The site is built for `https://tainamalave.dev/` (`baseURL` in `hugo.toml`). Links won't work correctly from `tainamalave.github.io/portfolio/`, so set up the custom domain before sharing the site.
+### Generate the production build
+
+```sh
+hugo --gc --minify
+```
+
+This builds the complete static site into the `public/` folder, with minified HTML, CSS and JS, and without draft or future-dated posts. Upload the contents of `public/` to any static host.
+
+### Preview it as it will appear once deployed
+
+```sh
+hugo server --environment production
+```
+
+Open **http://localhost:1313**. This serves the site with production settings, so drafts are hidden, exactly as visitors will see it.
+
+> **Deploying to GitHub Pages:** the included workflow (`.github/workflows/hugo.yml`) builds and deploys the site on every push to `main`. In your repository, go to **Settings → Pages** and set **Source** to **GitHub Actions**.
+
+## 🎨 Color Reference
+
+All colors are CSS variables in `:root` at the top of `assets/css/main.css`. Change them there to restyle the whole site.
+
+| Variable | Hex | Used for |
+|---|---|---|
+| `--bg` | `#0c0a18` | Page background |
+| `--surface` | `#13112a` | Cards |
+| `--surface-2` | `#0f0d22` | Image areas |
+| `--surface-code` | `#100e22` | Code blocks and the 404 terminal |
+| `--chip-bg` | `#15122a` | Floating chips around the avatar |
+| `--border` | `#2a2547` | Card borders |
+| `--border-strong` | `#2f2950` | Avatar ring, search underline, Copy button |
+| `--border-subtle` | `#221d3d` | Dividers, nav and footer borders |
+| `--border-faint` | `#1b1733` | Blog list rows, inline code background |
+| `--border-hover` | `#4a3f7a` | Card border on hover |
+| `--heading` | `#f4f1ff` | Headings |
+| `--text` | `#ece9f7` | Body text |
+| `--prose` | `#cfcae6` | Blog post text |
+| `--nav` | `#c9c4e3` | Navigation links |
+| `--muted` | `#b3aed0` | Paragraphs |
+| `--soft` | `#a39fbf` | Secondary text, filter buttons |
+| `--dim` | `#8f8aae` | Dates, labels, meta info |
+| `--lilac` | `#e4dbff` | Hero tagline, inline code text |
+| `--accent` | `#b69cff` | Links, buttons, outlined headings, tags |
+| `--pink` | `#ff9ccf` | Sparkles, error text |
+| `--yellow` | `#ffe08a` | Sparkles, numbers in code |
+| `--teal` | `#8fe6da` | Sparkles, strings in code, terminal prompt |
+
+The accent is also used at 10% and 14% opacity (`--accent-10`, `--accent-14`) for tag and active-link backgrounds.
