@@ -1,6 +1,25 @@
-# tainamalave.dev
+<div align="center">
 
-My personal portfolio and blog. It's built with [Hugo](https://gohugo.io) and deployed to GitHub Pages by GitHub Actions.
+<img src="Cosmic%20T%20Orbit%20Logo.png" alt="Cosmic T Orbit logo: a lowercase t circled by an orbit ring with sparkles" width="120">
+
+<h1>tainamalave.dev</h1>
+
+My little corner of the internet.<br>
+<sub>Built with Hugo and hosted on GitHub Pages.</sub>
+
+<br>
+
+<a href="https://gohugo.io"><img src="https://img.shields.io/badge/Hugo-b69cff?style=flat-square" alt="Hugo"></a>
+<a href="https://pages.github.com"><img src="https://img.shields.io/badge/GitHub%20Pages-8fe6da?style=flat-square" alt="GitHub Pages"></a>
+<a href="LICENSE"><img src="https://img.shields.io/badge/MIT%20License-a6e3a1?style=flat-square" alt="MIT License"></a>
+
+<a href="https://tainamalave.dev">Explore the website ↗</a>
+
+<br><br>
+
+<img src="portfolio-hero.png" alt="The tainamalave.dev homepage in a browser window: the headline TAINA MALAVE, the tagline …and sometimes I build my ideas, and an illustrated avatar" width="100%">
+
+</div>
 
 ## Run it locally
 
