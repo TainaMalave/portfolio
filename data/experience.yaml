@@ -1,0 +1,32 @@
+# Roles in the "02. Experience" section, newest first.
+- dates: Aug 2023 — Jun 2025
+  title: Solutions Engineer II
+  company: ADP
+  note: After ADP acquired Sora
+  bullets:
+    - Onboarded 25 pilot customers to gather insights on product adoption and feedback, driving the GA launch of Sora's functionality within ADP's full suite of tools post-acquisition.
+    - Delivered insights and recommendations on new use cases to the product team, shaping 2025 Product Roadmap features and enhancements to drive retention.
+    - Authored and maintained detailed product documentation on ADP's help website, giving internal and external stakeholders clear, user-friendly guides to a brand new product.
+    - Prioritized and triaged Jira tickets to resolve product issues quickly, decreasing escalations and support turnaround times and improving customer satisfaction.
+  tags: [GA launch, Product feedback, Documentation, Jira]
+
+- dates: Dec 2022 — Aug 2023
+  title: Solutions Engineer II
+  company: Sora
+  bullets:
+    - Technical expert on Sora's product, integrations, capabilities and limitations during implementation, providing white-glove service to build custom integrations and use cases for customers.
+    - Led 10+ weekly discovery conversations with customers to uncover technical requirements and pain points.
+    - Implemented integrations with customer systems (Okta, Zendesk, Greenhouse, ADP), ensuring seamless functionality for each customer's needs.
+    - Developed and ran training sessions to onboard and mentor new team members.
+  tags: [Okta, Zendesk, Greenhouse, ADP]
+
+- dates: Sep 2021 — Dec 2022
+  title: Solutions Engineer
+  company: Sora
+  note: First Solutions Engineer on the team
+  bullets:
+    - Helped establish the Solutions Engineering function by implementing an integrations playbook, supporting $100K+ sales deals, managing external integrations across 20–25 customers concurrently, and sharing product knowledge with internal and external stakeholders.
+    - Built a centralized integration process to streamline implementation, with a customized outline and workflow for the team to learn each customer's requirements and help customers analyze their needs.
+    - Collaborated closely with customers to understand their integration requirements, designed customized solutions, and provided technical support during and after implementation.
+    - Established an internal documentation system so every employee could speak confidently about our integrations and set realistic expectations for how they work.
+  tags: [Integrations, Playbooks, Documentation]

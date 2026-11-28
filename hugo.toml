@@ -1,0 +1,38 @@
+baseURL = "https://tainamalave.dev/"
+locale = "en-US"
+title = "Taina Malave"
+enableRobotsTXT = true
+
+# Tag/category listing pages aren't part of the design; filtering happens on /blog/.
+disableKinds = ["taxonomy", "term"]
+
+[params]
+  description = "Taina Malave: solutions engineer, side-project builder and writer of field notes."
+  author = "Taina Malave"
+  email = "taina@tainamalave.dev"
+  github = "https://github.com/TainaMalave"
+  linkedin = "https://www.linkedin.com/in/tainamalave"
+  resume = "/resume/Malave_Taina_Resume.pdf"
+
+  [params.blog]
+    # Filter buttons on /blog/ appear in this order. A post's `category` that
+    # isn't listed here still gets a button (added after these, A–Z).
+    # Only categories that have at least one published post are shown.
+    categories = ["Implementation", "Side projects", "Homelab"]
+
+[outputs]
+  home = ["html"]
+  section = ["html", "rss"]
+  page = ["html"]
+
+[services.rss]
+  limit = 50
+
+[markup.highlight]
+  noClasses = false   # colors come from assets/css/main.css
+
+[markup.goldmark.parser.attribute]
+  block = true
+
+[minify]
+  minifyOutput = true

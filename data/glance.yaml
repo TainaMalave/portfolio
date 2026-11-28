@@ -1,0 +1,22 @@
+# The "At a glance" card next to About me.
+nowPlaying:
+  title: World of Warcraft
+  lines:
+    - "Retail Main: Balance Druid"
+    - "Forever Main: Beast Mastery Hunter"
+
+# icon: book, coffee, camera, gamepad (see layouts/_partials/icon.html)
+# color: pink, yellow, teal, accent
+currentlyInto:
+  - label: Reading books
+    icon: book
+    color: pink
+  - label: Making speciality coffee
+    icon: coffee
+    color: yellow
+  - label: Photography
+    icon: camera
+    color: teal
+  - label: Video games
+    icon: gamepad
+    color: accent

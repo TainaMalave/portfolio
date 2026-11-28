@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taina Malave — Blog post</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0c0a18}
+a{color:#ece9f7;text-decoration:none}a:hover{color:#ffffff}
+.navlink{padding:10px 14px;border-radius:8px;color:#c9c4e3;transition:background .2s,color .2s}
+.navlink:hover{background:rgba(182,156,255,.12);color:#ffffff}
+.card{transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:#4a3f7a}
+.prose code{font-family:'JetBrains Mono',ui-monospace,monospace;font-size:.88em;padding:2px 6px;border-radius:6px;background:#1b1733;color:#e4dbff}
+@media (prefers-reduced-motion:reduce){.card{transition:none}}
+</style>
+</helmet>
+<div style="background: #0c0a18; color: #ece9f7; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.6">
+
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(12, 10, 24, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid #221d3d">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="home.html" style="display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 18px; color: #f4f1ff">
+<img src="../assets/avatar.webp" alt="" style="width: 34px; height: 34px; border-radius: 50%">
+<span>Taina Malave</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 15px; font-weight: 500">
+<a class="navlink" href="home.html#about">About</a>
+<a class="navlink" href="home.html#experience">Experience</a>
+<a class="navlink" href="home.html#projects">Projects</a>
+<a href="blog.html" style="padding: 10px 14px; border-radius: 8px; background: rgba(182, 156, 255, 0.14); color: {{accent}}">Blog</a>
+<a class="navlink" href="home.html#contact">Contact</a>
+<a href="#" style="margin-left: 10px; padding: 9px 16px; border: 1px solid {{accent}}; border-radius: 8px; color: {{accent}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px">Résumé</a>
+</nav>
+</div>
+</header>
+
+<article style="max-width: 760px; margin: 0 auto; padding: clamp(40px, 6vw, 72px) clamp(16px, 4vw, 40px) 64px; display: flex; flex-direction: column; gap: 32px">
+
+<a href="blog.html" style="align-self: flex-start; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: #a39fbf"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m12 19-7-7 7-7"></path><path d="M19 12H5"></path></svg>cd ../blog</a>
+
+<header style="display: flex; flex-direction: column; gap: 20px">
+<div style="display: flex; flex-wrap: wrap; gap: 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px">
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); color: {{accent}}">Side projects</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); color: {{accent}}">JavaScript</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); color: {{accent}}">Discord</span>
+</div>
+<h1 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(36px, 5.5vw, 56px); font-weight: 700; line-height: 1.08; letter-spacing: -0.015em; color: #f4f1ff; text-wrap: balance">Building a Discord bot that watches WoW Token prices</h1>
+<div style="display: flex; flex-wrap: wrap; align-items: center; gap: 10px 20px; font-size: 14px; color: #a39fbf">
+<span style="display: flex; align-items: center; gap: 10px; color: #ece9f7; font-weight: 500"><img src="../assets/avatar.webp" alt="" style="width: 32px; height: 32px; border-radius: 50%">Taina Malave</span>
+<span style="display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="18" height="18" x="3" y="4" rx="2"></rect><path d="M16 2v4M8 2v4M3 10h18"></path></svg>[Date]</span>
+<span style="display: flex; align-items: center; gap: 6px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px"><svg aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 6v6l4 2"></path></svg>[N] min read</span>
+</div>
+</header>
+
+<figure style="margin: 0; display: flex; flex-direction: column; gap: 10px">
+<div aria-hidden="true" style="position: relative; aspect-ratio: 16 / 9; border: 1px solid #2a2547; border-radius: 18px; background: #0f0d22; overflow: hidden; display: flex; align-items: center; justify-content: center; padding: 40px; box-sizing: border-box">
+<div style="position: absolute; inset: 0; background: radial-gradient(circle at 80% 70%, color-mix(in oklab, {{accent}} 22%, transparent), transparent 55%)"></div>
+<svg width="100%" height="70%" viewBox="0 0 320 150" preserveAspectRatio="none" fill="none" style="position: relative">
+<line x1="0" y1="96" x2="320" y2="96" stroke="#8fe6da" stroke-width="1.2" stroke-dasharray="5 6"></line>
+<polyline points="0,30 30,42 58,34 88,56 116,48 146,70 176,62 204,84 232,78 258,102 286,96 320,118" stroke="{{accent}}" stroke-width="2.2" stroke-linejoin="round"></polyline>
+<circle cx="258" cy="102" r="5" fill="{{accent}}"></circle>
+<circle cx="258" cy="102" r="11" stroke="{{accent}}" stroke-opacity="0.4" stroke-width="1.6"></circle>
+</svg>
+<span style="position: absolute; right: 24px; top: 24px; padding: 6px 12px; border: 1px solid #2f2950; border-radius: 8px; background: #15122a; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #8fe6da">target hit → ping sent</span>
+</div>
+<figcaption style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #8f8aae">[Cover image or screenshot of the bot's alert]</figcaption>
+</figure>
+
+<div class="prose" style="display: flex; flex-direction: column; gap: 22px; font-size: 18px; line-height: 1.8; color: #cfcae6">
+<p style="margin: 0">I wanted to know the moment the WoW Token dropped to a price I was willing to pay, without refreshing a website all day. So I built a small Discord bot in JavaScript that does the watching for me.</p>
+
+<h2 style="margin: 20px 0 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.25; color: #f4f1ff"><span style="color: {{accent}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 20px; margin-right: 10px">#</span>What it does</h2>
+<ul style="margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px">
+<li>Checks the current WoW Token price on a schedule</li>
+<li>Compares it against a target price I set</li>
+<li>Pings me in Discord when the price hits the target</li>
+</ul>
+
+<h2 style="margin: 20px 0 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.25; color: #f4f1ff"><span style="color: {{accent}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 20px; margin-right: 10px">#</span>The core loop</h2>
+<p style="margin: 0">The whole thing comes down to one function that runs every few minutes. The target lives in an environment variable, so I can change it without touching the code: <code>TARGET_PRICE</code>.</p>
+
+<div style="border: 1px solid #2a2547; border-radius: 14px; background: #100e22; overflow: hidden">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 10px 16px; border-bottom: 1px solid #221d3d; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8f8aae">
+<span>bot.js</span>
+<button type="button" style="min-height: 32px; padding: 0 12px; border: 1px solid #2f2950; border-radius: 6px; background: transparent; color: #c9c4e3; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; cursor: pointer">Copy</button>
+</div>
+<pre style="margin: 0; padding: 20px; overflow-x: auto; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; line-height: 1.75; color: #e4e0f5; white-space: pre"><span style="color: {{accent}}">const</span> TARGET = Number(process.env.TARGET_PRICE);
+
+<span style="color: {{accent}}">async function</span> checkPrice() {
+  <span style="color: {{accent}}">const</span> price = <span style="color: {{accent}}">await</span> getTokenPrice(); <span style="color: #8f8aae">// your price source here</span>
+  <span style="color: {{accent}}">if</span> (price &lt;= TARGET) {
+    <span style="color: {{accent}}">await</span> channel.send(<span style="color: #8fe6da">`&lt;@${USER_ID}&gt; WoW Token is at ${price}g`</span>);
+  }
+}
+
+setInterval(checkPrice, <span style="color: #ffe08a">15</span> * <span style="color: #ffe08a">60</span> * <span style="color: #ffe08a">1000</span>);</pre>
+</div>
+
+<h2 style="margin: 20px 0 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 30px; font-weight: 600; line-height: 1.25; color: #f4f1ff"><span style="color: {{accent}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 20px; margin-right: 10px">#</span>What's next</h2>
+<p style="margin: 0">Right now the bot only pings me. I'm thinking about opening it up so other players can set their own price alerts, which means adding per-user targets and a few safeguards.</p>
+<p style="margin: 0; color: #8f8aae; font-style: italic">[Wrap-up: what you learned, links to the repo, and how readers can reach you.]</p>
+</div>
+
+<nav aria-label="More posts" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr)); gap: 16px; margin-top: 24px; padding-top: 40px; border-top: 1px solid #221d3d">
+<a class="card" href="blog.html" style="display: flex; flex-direction: column; gap: 8px; padding: 22px 24px; border: 1px solid #2a2547; border-radius: 14px; background: #13112a; color: #ece9f7">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8f8aae">← Previous</span>
+<span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #f4f1ff">[Previous post title]</span>
+</a>
+<a class="card" href="blog.html" style="display: flex; flex-direction: column; align-items: flex-end; gap: 8px; padding: 22px 24px; border: 1px solid #2a2547; border-radius: 14px; background: #13112a; color: #ece9f7; text-align: right">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: #8f8aae">Next →</span>
+<span style="font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 18px; font-weight: 600; color: #f4f1ff">My first week on a Debian home server</span>
+</a>
+</nav>
+
+</article>
+
+<footer style="border-top: 1px solid #221d3d">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #8f8aae">
+<span>© 2026 Taina Malave</span>
+<div style="display: flex; flex-wrap: wrap; gap: 4px">
+<a class="navlink" href="#">GitHub</a>
+<a class="navlink" href="#">LinkedIn</a>
+<a class="navlink" href="home.html">Home</a>
+<a class="navlink" href="#">RSS</a>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#b69cff","options":["#b69cff","#9d7bff","#d4a5ff","#8fb3ff"],"section":"Theme"},"$preview":{"width":1440,"height":2900}}'>
+class Component extends DCLogic {
+  renderVals() {
+    return { accent: this.props.accent ?? '#b69cff' };
+  }
+}
+</script>
+</body>
+</html>

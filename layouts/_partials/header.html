@@ -1,0 +1,21 @@
+{{- $inBlog := eq .Section "blog" }}
+{{- $av := (resources.Get "images/avatar.webp").Process "resize 68x webp q90" }}
+<header class="site-header">
+  <div class="site-header__inner container">
+    <a class="brand" href="/"{{ if .IsHome }} aria-current="page"{{ end }}>
+      <img src="{{ $av.RelPermalink }}" alt="" width="34" height="34">
+      <span>{{ site.Params.author }}</span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+      {{ partial "icon.html" (dict "name" "menu" "size" 18) }}Menu
+    </button>
+    <nav id="site-nav" class="site-nav" aria-label="Main">
+      <a class="navlink" href="/#about">About</a>
+      <a class="navlink" href="/#experience">Experience</a>
+      <a class="navlink" href="/#projects">Projects</a>
+      <a class="navlink{{ if $inBlog }} is-active{{ end }}" href="/blog/"{{ if and $inBlog .IsSection }} aria-current="page"{{ end }}>Blog</a>
+      <a class="navlink" href="/#contact">Contact</a>
+      <a class="btn-resume" href="{{ site.Params.resume }}">Résumé</a>
+    </nav>
+  </div>
+</header>

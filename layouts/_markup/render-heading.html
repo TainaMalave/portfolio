@@ -1,0 +1,2 @@
+{{- /* Post headings get the accent "#" prefix from the design */ -}}
+<h{{ .Level }} id="{{ .Anchor }}">{{ if or (eq .Level 2) (eq .Level 3) }}<span class="hash" aria-hidden="true">#</span>{{ end }}{{ .Text }}</h{{ .Level }}>

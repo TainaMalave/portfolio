@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" width="1600" height="900" role="img" aria-label="Line chart of the WoW Token price falling below a dashed target line">
+  <defs>
+    <radialGradient id="glow" cx="80%" cy="70%" r="55%">
+      <stop offset="0" stop-color="#b69cff" stop-opacity=".22"/>
+      <stop offset="1" stop-color="#b69cff" stop-opacity="0"/>
+    </radialGradient>
+  </defs>
+  <rect width="1600" height="900" fill="#0f0d22"/>
+  <rect width="1600" height="900" fill="url(#glow)"/>
+  <g transform="translate(80 200) scale(4.5 4.6)" fill="none">
+    <line x1="0" y1="96" x2="320" y2="96" stroke="#8fe6da" stroke-width="1.2" stroke-dasharray="5 6" vector-effect="non-scaling-stroke"/>
+    <polyline points="0,30 30,42 58,34 88,56 116,48 146,70 176,62 204,84 232,78 258,102 286,96 320,118" stroke="#b69cff" stroke-width="5" stroke-linejoin="round" vector-effect="non-scaling-stroke"/>
+  </g>
+  <circle cx="1241" cy="669" r="18" fill="#b69cff"/>
+  <circle cx="1241" cy="669" r="40" fill="none" stroke="#b69cff" stroke-opacity=".4" stroke-width="5"/>
+  <g transform="translate(1144 64)">
+    <rect width="392" height="68" rx="16" fill="#15122a" stroke="#2f2950" stroke-width="2"/>
+    <text x="196" y="44" text-anchor="middle" font-family="JetBrains Mono, ui-monospace, monospace" font-size="26" fill="#8fe6da">target hit → ping sent</text>
+  </g>
+</svg>

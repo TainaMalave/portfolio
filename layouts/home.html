@@ -1,0 +1,161 @@
+{{ define "main" }}
+{{- $p := site.Params }}
+{{- $avatar := resources.Get "images/avatar.webp" }}
+{{- $sparkle := `<path d="M12 1.5 14.2 9.8 22.5 12 14.2 14.2 12 22.5 9.8 14.2 1.5 12 9.8 9.8Z"/>` }}
+
+<section class="hero-wrap" aria-labelledby="hero-title">
+  <div class="stars" aria-hidden="true"></div>
+  <div class="hero container">
+    <div class="hero__text">
+      <div class="hero__titles">
+        <p class="hero__hi">Hi, my name is</p>
+        <h1 id="hero-title" class="display">
+          <span>Taina</span>
+          <span class="outline-text">Malave</span>
+        </h1>
+        <p class="hero__tagline">…and sometimes I <span class="accent">build my ideas</span></p>
+      </div>
+      <p class="intro">&gt; Usually found brewing coffee, reading too many books, or turning a “what if…” into something that actually works.</p>
+      <div class="btn-row">
+        <a class="btn btn--primary" href="#projects">View my work</a>
+        <a class="btn btn--ghost" href="/blog/">Read the blog</a>
+      </div>
+      <div class="social">
+        <a class="iconbtn" href="{{ $p.github }}" aria-label="GitHub">{{ partial "icon.html" (dict "name" "github" "stroke" 1.8) }}</a>
+        <a class="iconbtn" href="{{ $p.linkedin }}" aria-label="LinkedIn">{{ partial "icon.html" (dict "name" "linkedin" "stroke" 1.8) }}</a>
+        <a class="iconbtn" href="mailto:{{ $p.email }}" aria-label="Email {{ $p.email }}">{{ partial "icon.html" (dict "name" "mail" "stroke" 1.8) }}</a>
+      </div>
+    </div>
+
+    <div class="hero__art">
+      <div class="avatar-stage">
+        <div class="avatar-stage__glow" aria-hidden="true"></div>
+        <div class="avatar-stage__orbit" aria-hidden="true"></div>
+        <div class="avatar-stage__planet" aria-hidden="true"></div>
+        <img class="avatar-stage__img" src="{{ $avatar.RelPermalink }}" width="{{ $avatar.Width }}" height="{{ $avatar.Height }}" alt="Illustrated avatar of Taina: curly hair, purple glasses, black hoodie" fetchpriority="high">
+        <svg class="sparkle sparkle--pink drift" aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" fill="#ff9ccf">{{ $sparkle | safeHTML }}</svg>
+        <svg class="sparkle sparkle--teal drift2" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="#8fe6da">{{ $sparkle | safeHTML }}</svg>
+        <svg class="sparkle sparkle--yellow drift2" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="#ffe08a">{{ $sparkle | safeHTML }}</svg>
+        <div class="float-chip float-chip--code drift2" aria-hidden="true">&lt;/&gt;</div>
+        <div class="float-chip float-chip--cli drift" aria-hidden="true"><span>~$</span> go-live --ready</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="about" class="section container" aria-labelledby="about-title">
+  <div class="section-head">
+    <span class="section-head__num" aria-hidden="true">01.</span>
+    <h2 id="about-title">About me</h2>
+    <span class="section-head__rule" aria-hidden="true"></span>
+  </div>
+  <div class="about">
+    <div class="about__text">
+      {{ .Content }}
+    </div>
+    {{- with hugo.Data.glance }}
+    <aside class="glance" aria-labelledby="glance-title">
+      <h3 id="glance-title" class="glance__title">At a glance</h3>
+      {{- with .nowPlaying }}
+      <div class="glance__now">
+        <span class="glance__label">{{ partial "icon.html" (dict "name" "gamepad" "size" 16 "class" "accent") }}Now playing</span>
+        <span class="glance__game">{{ .title }}</span>
+        {{- range .lines }}
+        <span class="glance__line">{{ . }}</span>
+        {{- end }}
+      </div>
+      {{- end }}
+      {{- with .currentlyInto }}
+      <div class="glance__into">
+        <span class="glance__label" id="into-label">Currently into</span>
+        <ul class="glance__list" aria-labelledby="into-label">
+          {{- range . }}
+          <li><span class="glance__icon c-{{ .color | default "accent" }}" aria-hidden="true">{{ partial "icon.html" (dict "name" .icon "size" 18) }}</span>{{ .label }}</li>
+          {{- end }}
+        </ul>
+      </div>
+      {{- end }}
+    </aside>
+    {{- end }}
+  </div>
+</section>
+
+<section id="experience" class="section container" aria-labelledby="xp-title">
+  <div class="section-head">
+    <span class="section-head__num" aria-hidden="true">02.</span>
+    <h2 id="xp-title">Experience</h2>
+    <span class="section-head__rule" aria-hidden="true"></span>
+  </div>
+  <ol class="xp-list">
+    {{- range hugo.Data.experience }}
+    <li class="xp-row">
+      <p class="xp-row__dates">{{ .dates }}</p>
+      <div class="xp-row__body">
+        <h3>{{ .title }} <span class="accent">· {{ .company }}</span></h3>
+        {{- with .note }}<p class="xp-row__note">{{ . }}</p>{{ end }}
+        <ul class="bullets">
+          {{- range .bullets }}
+          <li>{{ . }}</li>
+          {{- end }}
+        </ul>
+        {{- with .tags }}
+        <ul class="tags" aria-label="Focus areas">
+          {{- range . }}<li class="tag">{{ . }}</li>{{ end }}
+        </ul>
+        {{- end }}
+      </div>
+    </li>
+    {{- end }}
+  </ol>
+  <a class="link-arrow" href="{{ $p.resume }}">View full résumé {{ partial "icon.html" (dict "name" "arrow-up-right" "size" 18) }}</a>
+</section>
+
+<section id="projects" class="section container" aria-labelledby="projects-title">
+  <div class="section-head">
+    <span class="section-head__num" aria-hidden="true">03.</span>
+    <h2 id="projects-title">Things I’ve built</h2>
+    <span class="section-head__rule" aria-hidden="true"></span>
+  </div>
+  <div class="projects">
+    {{- range hugo.Data.projects }}
+    {{- $proj := . }}
+    {{- $img := resources.Get .image }}
+    <article class="card">
+      <div class="card__media card__media--{{ .imageStyle | default "screenshot" }}">
+        {{- with $img }}
+        <img src="{{ .RelPermalink }}" width="{{ .Width }}" height="{{ .Height }}" alt="{{ $proj.alt }}" loading="lazy" decoding="async">
+        {{- end }}
+      </div>
+      <div class="card__body">
+        <div class="card__head">
+          <h3>{{ .name }}</h3>
+          <div class="card__links">
+            {{- range .links }}
+            <a class="iconlink" href="{{ .url }}" aria-label="{{ .label }}">{{ partial "icon.html" (dict "name" .icon "stroke" 1.8) }}</a>
+            {{- end }}
+          </div>
+        </div>
+        <p class="card__desc">{{ .description }}</p>
+        {{- with .tags }}
+        <ul class="tags" aria-label="Built with">
+          {{- range . }}<li class="tag">{{ . }}</li>{{ end }}
+        </ul>
+        {{- end }}
+      </div>
+    </article>
+    {{- end }}
+  </div>
+</section>
+
+<section id="contact" class="contact container" aria-labelledby="contact-title">
+  <div class="contact__inner">
+    <span class="section-head__num">04. What’s next?</span>
+    <h2 id="contact-title">Got an idea? Let’s <span class="outline-text">build it.</span></h2>
+    <p>Whether you have a question, an idea worth building, an interesting job opportunity or just want to say hi, my inbox is open.</p>
+    <div class="btn-row">
+      <a class="btn btn--primary btn--lg" href="mailto:{{ $p.email }}">{{ partial "icon.html" (dict "name" "mail" "size" 18) }}Say hello</a>
+      <a class="btn btn--ghost btn--lg" href="{{ $p.resume }}" download>{{ partial "icon.html" (dict "name" "download" "size" 18) }}Download résumé</a>
+    </div>
+  </div>
+</section>
+{{ end }}

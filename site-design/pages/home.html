@@ -1,0 +1,284 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Taina Malave — Home</title>
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&amp;family=JetBrains+Mono:wght@400;500&amp;family=Space+Grotesk:wght@500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+body{margin:0;background:#0c0a18}
+html{scroll-behavior:smooth}
+a{color:#ece9f7;text-decoration:none}a:hover{color:#ffffff}
+.navlink{padding:10px 14px;border-radius:8px;color:#c9c4e3;transition:background .2s,color .2s}
+.navlink:hover{background:rgba(182,156,255,.12);color:#ffffff}
+.iconbtn{transition:border-color .2s,color .2s,transform .2s}
+.iconbtn:hover{border-color:#6f5fb0;color:#ffffff;transform:translateY(-2px)}
+.card{transition:transform .25s ease,border-color .25s ease}
+.card:hover{transform:translateY(-4px);border-color:#4a3f7a}
+.row{transition:background .2s}
+.row:hover{background:rgba(182,156,255,.05)}
+.xp li::marker{color:#b69cff}
+.stars{background-image:radial-gradient(1.5px 1.5px at 8% 22%,rgba(255,255,255,.55),transparent 60%),radial-gradient(1px 1px at 22% 68%,rgba(255,255,255,.45),transparent 60%),radial-gradient(1.5px 1.5px at 38% 12%,rgba(214,196,255,.6),transparent 60%),radial-gradient(1px 1px at 47% 84%,rgba(255,255,255,.35),transparent 60%),radial-gradient(1px 1px at 63% 30%,rgba(255,255,255,.4),transparent 60%),radial-gradient(1.5px 1.5px at 78% 74%,rgba(214,196,255,.5),transparent 60%),radial-gradient(1px 1px at 91% 16%,rgba(255,255,255,.5),transparent 60%),radial-gradient(1px 1px at 86% 52%,rgba(255,255,255,.3),transparent 60%);background-size:520px 520px}
+@keyframes drift{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+.drift{animation:drift 6s ease-in-out infinite}
+.drift2{animation:drift 7.5s ease-in-out infinite;animation-delay:-3s}
+@media (prefers-reduced-motion:reduce){.drift,.drift2{animation:none}.card,.iconbtn{transition:none}html{scroll-behavior:auto}}
+</style>
+</helmet>
+<div style="background: #0c0a18; color: #ece9f7; font-family: Inter, system-ui, -apple-system, 'Segoe UI', sans-serif; font-size: 16px; line-height: 1.6">
+
+<header style="position: sticky; top: 0; z-index: 20; background: rgba(12, 10, 24, 0.85); backdrop-filter: blur(12px); border-bottom: 1px solid #221d3d">
+<div style="max-width: 1200px; margin: 0 auto; padding: 12px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px">
+<a href="home.html" style="display: flex; align-items: center; gap: 10px; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: 18px; color: #f4f1ff">
+<img src="../assets/avatar.webp" alt="" style="width: 34px; height: 34px; border-radius: 50%">
+<span>Taina Malave</span>
+</a>
+<nav aria-label="Main" style="display: flex; flex-wrap: wrap; align-items: center; gap: 2px; font-size: 15px; font-weight: 500">
+<a class="navlink" href="#about">About</a>
+<a class="navlink" href="#experience">Experience</a>
+<a class="navlink" href="#projects">Projects</a>
+<a class="navlink" href="blog.html">Blog</a>
+<a class="navlink" href="#contact">Contact</a>
+<a href="#" style="margin-left: 10px; padding: 9px 16px; border: 1px solid {{accent}}; border-radius: 8px; color: {{accent}}; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px">Résumé</a>
+</nav>
+</div>
+</header>
+
+<section style="position: relative; overflow: hidden">
+<div class="{{starsClass}}" aria-hidden="true" style="position: absolute; inset: 0; -webkit-mask-image: linear-gradient(to bottom, #000 55%, transparent); mask-image: linear-gradient(to bottom, #000 55%, transparent)"></div>
+<div style="position: relative; max-width: 1200px; margin: 0 auto; padding: clamp(56px, 8vw, 112px) clamp(16px, 4vw, 40px) clamp(72px, 9vw, 128px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 64px">
+
+<div style="flex: 1 1 500px; min-width: 0; display: flex; flex-direction: column; align-items: flex-start; gap: 28px">
+<div style="display: flex; flex-direction: column; gap: 22px">
+<p style="margin: 0 0 -6px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: clamp(16px, 1.6vw, 20px); color: {{accent}}">Hi, my name is</p>
+<h1 style="margin: 0; display: flex; flex-direction: column; font-family: 'Space Grotesk', system-ui, sans-serif; font-weight: 700; font-size: clamp(60px, 9vw, 124px); line-height: 0.92; letter-spacing: -0.02em; text-transform: uppercase">
+<span style="color: #f4f1ff">Taina</span>
+<span style="color: transparent; -webkit-text-stroke: 2px {{accent}}">Malave</span>
+</h1>
+<p style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(24px, 2.8vw, 34px); font-weight: 500; line-height: 1.2; color: #e4dbff; text-wrap: balance">…and sometimes I <span style="color: {{accent}}">build my ideas</span></p>
+</div>
+<p style="margin: 0; max-width: 540px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; line-height: 1.75; color: #b3aed0">&gt; Usually found brewing coffee, reading too many books, or turning a “what if…” into something that actually works.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 12px">
+<a href="#projects" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 10px; background: {{accent}}; color: #0c0a18; font-weight: 600; font-size: 15px">View my work</a>
+<a href="blog.html" style="display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 0 22px; border-radius: 10px; border: 1px solid #3a3363; color: #ece9f7; font-weight: 600; font-size: 15px">Read the blog</a>
+</div>
+<div style="display: flex; gap: 10px">
+<a class="iconbtn" href="#" aria-label="GitHub" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid #2a2547; border-radius: 10px; color: #c9c4e3"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a>
+<a class="iconbtn" href="#" aria-label="LinkedIn" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid #2a2547; border-radius: 10px; color: #c9c4e3"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-4 0v7h-4v-7a6 6 0 0 1 6-6z"></path><rect width="4" height="12" x="2" y="9"></rect><circle cx="4" cy="4" r="2"></circle></svg></a>
+<a class="iconbtn" href="#contact" aria-label="Email" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; border: 1px solid #2a2547; border-radius: 10px; color: #c9c4e3"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg></a>
+</div>
+</div>
+
+<div style="flex: 0 1 460px; min-width: 0; display: flex; justify-content: center; padding: 24px 0">
+<div style="position: relative; width: min(400px, 74vw); aspect-ratio: 1 / 1">
+<div aria-hidden="true" style="position: absolute; inset: -18%; border-radius: 50%; background: radial-gradient(circle, color-mix(in oklab, {{accent}} 30%, transparent) 0%, transparent 62%)"></div>
+<div aria-hidden="true" style="position: absolute; inset: -7%; border-radius: 50%; border: 1px dashed color-mix(in oklab, {{accent}} 50%, transparent)"></div>
+<div aria-hidden="true" style="position: absolute; left: calc(90% - 8px); top: calc(10% - 8px); width: 16px; height: 16px; border-radius: 50%; background: {{accent}}; box-shadow: 0 0 16px {{accent}}"></div>
+<img src="../assets/avatar.webp" alt="Illustrated avatar of Taina: curly hair, purple glasses, black hoodie" style="position: relative; display: block; width: 100%; height: 100%; border-radius: 50%; box-shadow: 0 0 0 8px #0c0a18, 0 0 0 9px #2f2950, 0 30px 80px rgba(0, 0, 0, 0.5)">
+<svg class="drift" aria-hidden="true" width="34" height="34" viewBox="0 0 24 24" style="position: absolute; left: -6%; top: 8%" fill="#ff9ccf"><path d="M12 1.5 14.2 9.8 22.5 12 14.2 14.2 12 22.5 9.8 14.2 1.5 12 9.8 9.8Z"></path></svg>
+<svg class="drift2" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" style="position: absolute; right: 2%; top: -6%" fill="#8fe6da"><path d="M12 1.5 14.2 9.8 22.5 12 14.2 14.2 12 22.5 9.8 14.2 1.5 12 9.8 9.8Z"></path></svg>
+<svg class="drift2" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" style="position: absolute; right: -8%; top: 44%" fill="#ffe08a"><path d="M12 1.5 14.2 9.8 22.5 12 14.2 14.2 12 22.5 9.8 14.2 1.5 12 9.8 9.8Z"></path></svg>
+<div class="drift2" aria-hidden="true" style="position: absolute; left: -14%; bottom: 14%; padding: 8px 12px; border: 1px solid #2f2950; border-radius: 10px; background: #15122a; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 14px; color: {{accent}}; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4)">&lt;/&gt;</div>
+<div class="drift" aria-hidden="true" style="position: absolute; right: -12%; bottom: 2%; padding: 8px 12px; border: 1px solid #2f2950; border-radius: 10px; background: #15122a; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #c9c4e3; white-space: nowrap; box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4)"><span style="color: #8fe6da">~$</span> go-live --ready</div>
+</div>
+</div>
+
+</div>
+</section>
+
+<section id="about" style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px)">
+<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 40px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; color: {{accent}}">01.</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(28px, 4vw, 38px); font-weight: 600; color: #f4f1ff">About me</h2>
+<span aria-hidden="true" style="flex: 1; max-width: 320px; height: 1px; background: #2a2547"></span>
+</div>
+<div style="display: flex; flex-wrap: wrap; gap: 48px; align-items: flex-start">
+<div style="flex: 999 1 520px; min-width: 0; display: flex; flex-direction: column; gap: 18px; font-size: 17px; line-height: 1.75; color: #b3aed0; max-width: 680px">
+<p style="margin: 0">Hi! I'm Taina. I've always loved technology: figuring out how things work and watching an idea come to life. When my high school offered a class in Python, I signed up just to give it a try, and it settled things for me. I wanted to keep learning and start building things of my own.</p>
+<p style="margin: 0">That curiosity led me to solutions engineering. I spent about four years as a <span style="color: #f4f1ff; font-weight: 500">Solutions Engineer at Sora</span>, which later became part of ADP, and I was the team's very first SE. My favorite parts of the job were translating technical details into plain language, untangling tricky integration puzzles, and building playbooks and processes from scratch.</p>
+<p style="margin: 0">These days, side projects are where I tinker: <span style="color: #f4f1ff; font-weight: 500">Gold Goblin</span>, a JavaScript Discord bot that keeps an eye on WoW Token prices, and <span style="color: #f4f1ff; font-weight: 500">nab</span>, a little C# screenshot tool for Windows. I'm also setting up my first homelab and learning more Linux along the way.</p>
+<p style="margin: 0">Off the clock you'll find me with a book, dialing in a cup of speciality coffee, out with my camera, or playing video games (Balance Druid main, always and forever). I write about the things that I learn, things that interest me, or things that I build on <a href="blog.html" style="color: {{accent}}; text-decoration: underline; text-underline-offset: 4px">my blog</a>.</p>
+</div>
+<div style="flex: 1 1 300px; min-width: 0; display: flex; flex-direction: column; border: 1px solid #2a2547; border-radius: 16px; background: #13112a; overflow: hidden">
+<p style="margin: 0; padding: 16px 24px; border-bottom: 1px solid #2a2547; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #8f8aae; letter-spacing: 0.04em; text-transform: uppercase">At a glance</p>
+<div style="display: flex; flex-direction: column; gap: 8px; padding: 20px 24px 22px; border-bottom: 1px solid #221d3d">
+<span style="display: flex; align-items: center; gap: 8px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #8f8aae"><svg aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="{{accent}}" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"></path></svg>Now playing</span>
+<span style="margin-top: 4px; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 32px; font-weight: 600; color: #f4f1ff; line-height: 1.1">World of Warcraft</span>
+<span style="font-size: 14px; color: #a39fbf">Retail Main: Balance Druid</span>
+<span style="font-size: 14px; color: #a39fbf">Forever Main: Beast Mastery Hunter</span>
+</div>
+<div style="display: flex; flex-direction: column; gap: 14px; padding: 20px 24px 24px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; letter-spacing: 0.04em; text-transform: uppercase; color: #8f8aae">Currently into</span>
+<ul style="margin: 0; padding: 0; list-style: none; display: flex; flex-direction: column; gap: 12px">
+<li style="display: flex; align-items: center; gap: 14px; font-size: 16px; color: #ece9f7"><span aria-hidden="true" style="flex: 0 0 36px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #1b1733; color: #ff9ccf"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2z"></path><path d="M22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"></path></svg></span>Reading books</li>
+<li style="display: flex; align-items: center; gap: 14px; font-size: 16px; color: #ece9f7"><span aria-hidden="true" style="flex: 0 0 36px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #1b1733; color: #ffe08a"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 2v2"></path><path d="M14 2v2"></path><path d="M6 2v2"></path><path d="M16 8a1 1 0 0 1 1 1v8a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4V9a1 1 0 0 1 1-1h14a4 4 0 1 1 0 8h-1"></path></svg></span>Making speciality coffee</li>
+<li style="display: flex; align-items: center; gap: 14px; font-size: 16px; color: #ece9f7"><span aria-hidden="true" style="flex: 0 0 36px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #1b1733; color: #8fe6da"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4h-5L7 7H4a2 2 0 0 0-2 2v9a2 2 0 0 0 2 2h16a2 2 0 0 0 2-2V9a2 2 0 0 0-2-2h-3l-2.5-3z"></path><circle cx="12" cy="13" r="3"></circle></svg></span>Photography</li>
+<li style="display: flex; align-items: center; gap: 14px; font-size: 16px; color: #ece9f7"><span aria-hidden="true" style="flex: 0 0 36px; width: 36px; height: 36px; display: flex; align-items: center; justify-content: center; border-radius: 10px; background: #1b1733; color: #b69cff"><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="6" x2="10" y1="11" y2="11"></line><line x1="8" x2="8" y1="9" y2="13"></line><line x1="15" x2="15.01" y1="12" y2="12"></line><line x1="18" x2="18.01" y1="10" y2="10"></line><path d="M17.32 5H6.68a4 4 0 0 0-3.98 3.59C2.6 9.42 2 14.46 2 16a3 3 0 0 0 3 3c1 0 1.5-.5 2-1l1.41-1.41A2 2 0 0 1 9.83 16h4.34a2 2 0 0 1 1.41.59L17 18c.5.5 1 1 2 1a3 3 0 0 0 3-3c0-1.55-.6-6.58-.69-7.26A4 4 0 0 0 17.32 5z"></path></svg></span>Video games</li>
+</ul>
+</div>
+</div>
+</div>
+</section>
+
+<section id="experience" style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px)">
+<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 40px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; color: {{accent}}">02.</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(28px, 4vw, 38px); font-weight: 600; color: #f4f1ff">Experience</h2>
+<span aria-hidden="true" style="flex: 1; max-width: 320px; height: 1px; background: #2a2547"></span>
+</div>
+<div style="display: flex; flex-direction: column; border-top: 1px solid #221d3d; max-width: 900px">
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 16px; border-bottom: 1px solid #221d3d; border-radius: 4px">
+<p style="flex: 0 0 180px; margin: 4px 0 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #8f8aae; letter-spacing: 0.04em">Aug 2023 — Jun 2025</p>
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 600; color: #f4f1ff">Solutions Engineer II <span style="color: {{accent}}">· ADP</span></h3>
+<p style="margin: 0; font-size: 14px; color: #8f8aae">After ADP acquired Sora</p>
+<ul class="xp" style="margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.65; color: #b3aed0">
+<li>Onboarded 25 pilot customers to gather insights on product adoption and feedback, driving the GA launch of Sora's functionality within ADP's full suite of tools post-acquisition.</li>
+<li>Delivered insights and recommendations on new use cases to the product team, shaping 2025 Product Roadmap features and enhancements to drive retention.</li>
+<li>Authored and maintained detailed product documentation on ADP's help website, giving internal and external stakeholders clear, user-friendly guides to a brand new product.</li>
+<li>Prioritized and triaged Jira tickets to resolve product issues quickly, decreasing escalations and support turnaround times and improving customer satisfaction.</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">GA launch</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">Product feedback</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">Documentation</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">Jira</span>
+</div>
+</div>
+</div>
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 16px; border-bottom: 1px solid #221d3d; border-radius: 4px">
+<p style="flex: 0 0 180px; margin: 4px 0 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #8f8aae; letter-spacing: 0.04em">Dec 2022 — Aug 2023</p>
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 600; color: #f4f1ff">Solutions Engineer II <span style="color: {{accent}}">· Sora</span></h3>
+<ul class="xp" style="margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.65; color: #b3aed0">
+<li>Technical expert on Sora's product, integrations, capabilities and limitations during implementation, providing white-glove service to build custom integrations and use cases for customers.</li>
+<li>Led 10+ weekly discovery conversations with customers to uncover technical requirements and pain points.</li>
+<li>Implemented integrations with customer systems (Okta, Zendesk, Greenhouse, ADP), ensuring seamless functionality for each customer's needs.</li>
+<li>Developed and ran training sessions to onboard and mentor new team members.</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">Okta</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">Zendesk</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">Greenhouse</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">ADP</span>
+</div>
+</div>
+</div>
+<div class="row" style="display: flex; flex-wrap: wrap; gap: 8px 40px; padding: 28px 16px; border-bottom: 1px solid #221d3d; border-radius: 4px">
+<p style="flex: 0 0 180px; margin: 4px 0 0; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #8f8aae; letter-spacing: 0.04em">Sep 2021 — Dec 2022</p>
+<div style="flex: 999 1 420px; min-width: 0; display: flex; flex-direction: column; gap: 10px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 600; color: #f4f1ff">Solutions Engineer <span style="color: {{accent}}">· Sora</span></h3>
+<p style="margin: 0; font-size: 14px; color: #8f8aae">First Solutions Engineer on the team</p>
+<ul class="xp" style="margin: 4px 0 0; padding-left: 20px; display: flex; flex-direction: column; gap: 10px; font-size: 16px; line-height: 1.65; color: #b3aed0">
+<li>Helped establish the Solutions Engineering function by implementing an integrations playbook, supporting $100K+ sales deals, managing external integrations across 20–25 customers concurrently, and sharing product knowledge with internal and external stakeholders.</li>
+<li>Built a centralized integration process to streamline implementation, with a customized outline and workflow for the team to learn each customer's requirements and help customers analyze their needs.</li>
+<li>Collaborated closely with customers to understand their integration requirements, designed customized solutions, and provided technical support during and after implementation.</li>
+<li>Established an internal documentation system so every employee could speak confidently about our integrations and set realistic expectations for how they work.</li>
+</ul>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: 6px">
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">Integrations</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">Playbooks</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">Documentation</span>
+</div>
+</div>
+</div>
+</div>
+<a href="#" style="margin-top: 28px; display: inline-flex; align-items: center; gap: 8px; min-height: 44px; font-weight: 600; font-size: 15px; color: {{accent}}">View full résumé <svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 7h10v10"></path><path d="M7 17 17 7"></path></svg></a>
+</section>
+
+<section id="projects" style="max-width: 1200px; margin: 0 auto; padding: clamp(56px, 7vw, 96px) clamp(16px, 4vw, 40px)">
+<div style="display: flex; align-items: center; gap: 16px; margin-bottom: 40px">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; color: {{accent}}">03.</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(28px, 4vw, 38px); font-weight: 600; color: #f4f1ff">Things I've built</h2>
+<span aria-hidden="true" style="flex: 1; max-width: 320px; height: 1px; background: #2a2547"></span>
+</div>
+<div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(min(340px, 100%), 1fr)); gap: 24px">
+
+<article class="card" style="display: flex; flex-direction: column; border: 1px solid #2a2547; border-radius: 16px; background: #13112a; overflow: hidden">
+<img src="../assets/gold-goblin.webp" alt="The Gold Goblin website homepage: a goblin holding a WoW coin, the headline Know the moment the WoW Token hits your price, and a sample Discord price alert" style="display: block; width: 100%; height: auto; aspect-ratio: 17 / 10; object-fit: cover; object-position: top center; background: #0f0d22; border-bottom: 1px solid #221d3d">
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; flex: 1">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 600; color: #f4f1ff">Gold Goblin</h3>
+<div style="display: flex; gap: 2px">
+<a href="https://tainamalave.github.io/gold-goblin-site/" aria-label="Visit the Gold Goblin website" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #c9c4e3"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"></circle><path d="M12 2a14.5 14.5 0 0 0 0 20 14.5 14.5 0 0 0 0-20"></path><path d="M2 12h20"></path></svg></a>
+<a href="https://github.com/TainaMalave/gold-goblin-site" aria-label="Gold Goblin website code on GitHub" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #c9c4e3"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a>
+</div>
+</div>
+<p style="margin: 0; font-size: 15px; color: #b3aed0">A Discord bot that tracks the World of Warcraft Token price and alerts your server, or DMs you, when it hits your target. Its website is plain HTML and CSS, hosted on GitHub Pages.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px">
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">JavaScript</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">Discord</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">HTML/CSS</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">GitHub Pages</span>
+</div>
+</div>
+</article>
+
+<article class="card" style="display: flex; flex-direction: column; border: 1px solid #2a2547; border-radius: 16px; background: #13112a; overflow: hidden">
+<div style="position: relative; aspect-ratio: 17 / 10; background: #0f0d22; border-bottom: 1px solid #221d3d; display: flex; align-items: center; justify-content: center; overflow: hidden">
+<div aria-hidden="true" style="position: absolute; width: 340px; height: 340px; border-radius: 50%; background: radial-gradient(circle, rgba(124, 77, 255, 0.35) 0%, transparent 65%)"></div>
+<img src="../assets/nab-logo.webp" alt="nab app icon: a raccoon holding a screenshot frame above the word nab" style="position: relative; width: 44%; max-width: 190px; height: auto; aspect-ratio: 1 / 1; filter: drop-shadow(0 14px 28px rgba(0, 0, 0, 0.45))">
+</div>
+<div style="display: flex; flex-direction: column; gap: 12px; padding: 24px; flex: 1">
+<div style="display: flex; align-items: center; justify-content: space-between; gap: 12px">
+<h3 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: 22px; font-weight: 600; color: #f4f1ff">nab</h3>
+<a href="https://github.com/TainaMalave/nab" aria-label="nab on GitHub" style="width: 44px; height: 44px; display: flex; align-items: center; justify-content: center; color: #c9c4e3"><svg aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.4 5.4 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path><path d="M9 18c-4.51 2-5-2-7-2"></path></svg></a>
+</div>
+<p style="margin: 0; font-size: 15px; color: #b3aed0">See it. Nab it. A small, fast screenshot tool for Windows with a built-in editor: one hotkey to capture, then arrows, highlights, blur and numbered steps. A single ~400 KB exe that never goes online.</p>
+<div style="display: flex; flex-wrap: wrap; gap: 8px; margin-top: auto; padding-top: 8px">
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">C#</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">WinForms</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">.NET</span>
+<span style="padding: 4px 10px; border-radius: 6px; background: rgba(182, 156, 255, 0.1); font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 12px; color: {{accent}}">Windows</span>
+</div>
+</div>
+</article>
+
+
+</div>
+</section>
+
+<section id="contact" style="max-width: 1200px; margin: 0 auto; padding: clamp(72px, 9vw, 128px) clamp(16px, 4vw, 40px)">
+<div style="max-width: 640px; margin: 0 auto; display: flex; flex-direction: column; align-items: center; gap: 20px; text-align: center">
+<span style="font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 16px; color: {{accent}}">04. What's next?</span>
+<h2 style="margin: 0; font-family: 'Space Grotesk', system-ui, sans-serif; font-size: clamp(36px, 6vw, 60px); font-weight: 700; line-height: 1.05; color: #f4f1ff; text-wrap: balance">Got an idea? Let's <span style="color: transparent; -webkit-text-stroke: 1.5px {{accent}}">build it.</span></h2>
+<p style="margin: 0; font-size: 17px; line-height: 1.75; color: #b3aed0; text-wrap: pretty">Whether you have a question, an idea worth building, an interesting job opportunity or just want to say hi, my inbox is open.</p>
+<div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 12px; margin-top: 12px">
+<a href="#" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 10px; background: {{accent}}; color: #0c0a18; font-weight: 600; font-size: 16px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect width="20" height="16" x="2" y="4" rx="2"></rect><path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path></svg>Say hello</a>
+<a href="#" style="display: inline-flex; align-items: center; gap: 10px; min-height: 52px; padding: 0 26px; border-radius: 10px; border: 1px solid #3a3363; color: #ece9f7; font-weight: 600; font-size: 16px"><svg aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"></path><polyline points="7 10 12 15 17 10"></polyline><line x1="12" x2="12" y1="15" y2="3"></line></svg>Download résumé</a>
+</div>
+</div>
+</section>
+
+<footer style="border-top: 1px solid #221d3d">
+<div style="max-width: 1200px; margin: 0 auto; padding: 28px clamp(16px, 4vw, 40px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; font-family: 'JetBrains Mono', ui-monospace, monospace; font-size: 13px; color: #8f8aae">
+<span>© 2026 Taina Malave</span>
+<div style="display: flex; flex-wrap: wrap; gap: 4px">
+<a class="navlink" href="#">GitHub</a>
+<a class="navlink" href="#">LinkedIn</a>
+<a class="navlink" href="blog.html">Blog</a>
+<a class="navlink" href="#">RSS</a>
+</div>
+</div>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props='{"accent":{"editor":"color","default":"#b69cff","options":["#b69cff","#9d7bff","#d4a5ff","#8fb3ff"],"section":"Theme"},"showStars":{"editor":"boolean","default":true,"section":"Theme"},"$preview":{"width":1440,"height":4200}}'>
+class Component extends DCLogic {
+  renderVals() {
+    const showStars = this.props.showStars ?? true;
+    return {
+      accent: this.props.accent ?? '#b69cff',
+      starsClass: showStars ? 'stars' : ''
+    };
+  }
+}
+</script>
+</body>
+</html>

@@ -1,0 +1,28 @@
+# Cards in "03. Things I've built".
+# image: a file in assets/images/
+# imageStyle: "screenshot" fills the 17:10 area; "icon" centers it on a purple glow.
+# links: icon is one of "website" or "github".
+- name: Gold Goblin
+  image: images/gold-goblin.webp
+  imageStyle: screenshot
+  alt: "The Gold Goblin website homepage: a goblin holding a WoW coin, the headline Know the moment the WoW Token hits your price, and a sample Discord price alert"
+  description: A Discord bot that tracks the World of Warcraft Token price and alerts your server, or DMs you, when it hits your target. Its website is plain HTML and CSS, hosted on GitHub Pages.
+  links:
+    - icon: website
+      url: https://tainamalave.github.io/gold-goblin-site/
+      label: Visit the Gold Goblin website
+    - icon: github
+      url: https://github.com/TainaMalave/gold-goblin-site
+      label: Gold Goblin website code on GitHub
+  tags: [JavaScript, Discord, HTML/CSS, GitHub Pages]
+
+- name: nab
+  image: images/nab-logo.webp
+  imageStyle: icon
+  alt: "nab app icon: a raccoon holding a screenshot frame above the word nab"
+  description: "See it. Nab it. A small, fast screenshot tool for Windows with a built-in editor: one hotkey to capture, then arrows, highlights, blur and numbered steps. A single ~400 KB exe that never goes online."
+  links:
+    - icon: github
+      url: https://github.com/TainaMalave/nab
+      label: nab on GitHub
+  tags: ["C#", WinForms, .NET, Windows]

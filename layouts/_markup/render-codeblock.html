@@ -1,0 +1,18 @@
+{{- /*
+  Fenced code blocks get a filename bar and a Copy button.
+  Markdown:  ```js {filename="bot.js"}
+  Without a filename, the bar shows the language.
+*/ -}}
+{{- $label := .Attributes.filename | default .Type | default "code" -}}
+{{- $opts := merge (dict "noClasses" false) .Options -}}
+<div class="codeblock">
+  <div class="codeblock__bar">
+    <span>{{ $label }}</span>
+    <button type="button" class="copy-btn" hidden>Copy</button>
+  </div>
+  {{- if .Type }}
+  {{ transform.Highlight .Inner .Type $opts }}
+  {{- else }}
+  <pre tabindex="0"><code>{{ .Inner }}</code></pre>
+  {{- end }}
+</div>

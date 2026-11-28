@@ -1,0 +1,73 @@
+{{ define "main" }}
+{{- /* Newest-first list of posts; "Next" = the older post (as in the design) */}}
+{{- $all := (where site.RegularPages "Section" .Section).ByDate.Reverse }}
+{{- $newer := false }}{{ $older := false }}
+{{- range $i, $p := $all }}
+  {{- if eq $p.RelPermalink $.RelPermalink }}
+    {{- if gt $i 0 }}{{ $newer = index $all (sub $i 1) }}{{ end }}
+    {{- if lt (add $i 1) (len $all) }}{{ $older = index $all (add $i 1) }}{{ end }}
+  {{- end }}
+{{- end }}
+{{- $av := (resources.Get "images/avatar.webp").Process "resize 64x webp q90" }}
+
+<article class="post" aria-labelledby="post-title">
+  <a class="back-link" href="/blog/">{{ partial "icon.html" (dict "name" "arrow-left" "size" 18) }}cd ../blog</a>
+
+  <header class="post__header">
+    {{- $labels := slice }}
+    {{- with .Params.category }}{{ $labels = $labels | append . }}{{ end }}
+    {{- with .Params.tags }}{{ $labels = $labels | append . }}{{ end }}
+    {{- with $labels }}
+    <ul class="tags" aria-label="Tags">
+      {{- range . }}<li class="tag">{{ . }}</li>{{ end }}
+    </ul>
+    {{- end }}
+    <h1 id="post-title" class="post__title">{{ .Title }}</h1>
+    <div class="post__meta">
+      <span class="post__author"><img src="{{ $av.RelPermalink }}" alt="" width="32" height="32">{{ .Params.author | default site.Params.author }}</span>
+      <span class="post__meta-item">{{ partial "icon.html" (dict "name" "calendar" "size" 15) }}<time datetime="{{ .Date.Format "2006-01-02" }}">{{ .Date.Format "Jan 2, 2006" }}</time></span>
+      <span class="post__meta-item">{{ partial "icon.html" (dict "name" "clock" "size" 15) }}{{ .Params.readTime | default .ReadingTime }} min read</span>
+      {{- if .Draft }}<span class="post__meta-item tag">draft</span>{{ end }}
+    </div>
+  </header>
+
+  {{- with .Params.cover }}
+  {{- with $.Resources.Get . }}
+  {{- $img := . }}
+  {{- $raster := in (slice "jpeg" "png" "webp" "gif") .MediaType.SubType }}
+  {{- if and $raster (gt .Width 1520) }}{{ $img = .Resize "1520x webp q85" }}{{ end }}
+  <figure class="cover">
+    <div class="cover__frame">
+      <img src="{{ $img.RelPermalink }}"{{ if $raster }} width="{{ $img.Width }}" height="{{ $img.Height }}"{{ end }} alt="{{ $.Params.coverAlt }}" fetchpriority="high">
+    </div>
+    {{- with $.Params.coverCaption }}
+    <figcaption>{{ . | markdownify }}</figcaption>
+    {{- end }}
+  </figure>
+  {{- else }}
+  {{- warnf "%s: cover %q not found in the post's folder" $.File.Path . }}
+  {{- end }}
+  {{- end }}
+
+  <div class="prose">
+    {{ .Content }}
+  </div>
+
+  {{- if or $newer $older }}
+  <nav class="post-nav" aria-label="More posts">
+    {{- with $newer }}
+    <a class="post-nav__card" href="{{ .RelPermalink }}">
+      <span class="post-nav__label">← Previous</span>
+      <span class="post-nav__title">{{ .Title }}</span>
+    </a>
+    {{- end }}
+    {{- with $older }}
+    <a class="post-nav__card post-nav__card--next" href="{{ .RelPermalink }}">
+      <span class="post-nav__label">Next →</span>
+      <span class="post-nav__title">{{ .Title }}</span>
+    </a>
+    {{- end }}
+  </nav>
+  {{- end }}
+</article>
+{{ end }}

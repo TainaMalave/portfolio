@@ -1,0 +1,17 @@
+<footer class="site-footer">
+  <div class="site-footer__inner container">
+    <span>© {{ now.Year }} {{ site.Params.author }}</span>
+    <nav aria-label="Footer">
+      <a class="navlink" href="{{ site.Params.github }}">GitHub</a>
+      <a class="navlink" href="{{ site.Params.linkedin }}">LinkedIn</a>
+      {{- if .IsHome }}
+      <a class="navlink" href="/blog/">Blog</a>
+      {{- else }}
+      <a class="navlink" href="/">Home</a>
+      {{- end }}
+      {{- with site.GetPage "/blog" }}{{ with .OutputFormats.Get "rss" }}
+      <a class="navlink" href="{{ .RelPermalink }}">RSS</a>
+      {{- end }}{{ end }}
+    </nav>
+  </div>
+</footer>
